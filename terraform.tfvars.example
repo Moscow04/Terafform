@@ -1,0 +1,66 @@
+# =============================================================================
+# GitHub Terraform — Example Variables File
+# =============================================================================
+# Copy this file to terraform.tfvars and fill in your values.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# NEVER commit terraform.tfvars to version control — it contains secrets.
+# =============================================================================
+
+github_token = "ghp_yourPersonalAccessTokenHere"
+github_owner = "your-username-or-org"
+
+repositories = {
+  "my-first-repo" = {
+    description   = "My first repository managed by Terraform"
+    visibility    = "public"
+    default_branch = "main"
+
+    branch_protection = {
+      pattern                         = "main"
+      required_approving_review_count = 1
+    }
+
+    labels = [
+      {
+        name        = "bug"
+        color       = "d73a4a"
+        description = "Something isn't working"
+      },
+      {
+        name        = "enhancement"
+        color       = "a2eeef"
+        description = "New feature or request"
+      },
+    ]
+  }
+
+  "my-private-app" = {
+    description = "Private application repository"
+    visibility  = "private"
+
+    labels = [
+      {
+        name  = "critical"
+        color = "b60205"
+      },
+    ]
+  }
+}
+
+teams = {
+  "engineering" = {
+    description  = "Engineering team"
+    privacy      = "closed"
+    repositories = ["my-first-repo", "my-private-app"]
+    repository_permission = "push"
+  }
+
+  "admins" = {
+    description  = "Repository administrators"
+    privacy      = "closed"
+    repositories = ["my-first-repo", "my-private-app"]
+    repository_permission = "admin"
+  }
+}
